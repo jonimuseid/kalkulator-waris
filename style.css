@@ -1,0 +1,357 @@
+/* Kalkulator Waris (Faraid) — gaya khas materi: geometri Islam, zamrud tua, emas, kertas hangat.
+   Tanpa font/CDN eksternal: serif Georgia/Times untuk judul, sans sistem untuk isi. */
+
+:root {
+  --zamrud-950: #06231a;
+  --zamrud-900: #0b3d2e;
+  --zamrud-700: #145c46;
+  --zamrud-600: #1a6b52;
+  --emas: #b98a1d;
+  --emas-terang: #c9a227;
+  --emas-lembut: #e9dcab;
+  --kertas: #f8f3e6;
+  --kertas-2: #fdfaf1;
+  --tinta: #20261f;
+  --tinta-redup: #5b655c;
+  --garis: #d9cfae;
+  --garis-emas: #c9a227;
+  --merah-pesan: #8c2f26;
+  --fokus: #8a6d00;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--kertas);
+  color: var(--tinta);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ---------- Kepala halaman: pita zamrud dengan pola bintang delapan ---------- */
+.kepala {
+  background:
+    var(--zamrud-900);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.16' stroke-width='1'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  color: #f3ecd4;
+  padding: 2.6rem 1.25rem 2.2rem;
+  border-bottom: 4px solid var(--emas);
+}
+.kepala-dalam { max-width: 1080px; margin: 0 auto; }
+.basmalah {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  color: var(--emas-lembut);
+  margin: 0 0 0.9rem;
+  letter-spacing: 0.02em;
+}
+.kepala h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 5.4vw, 3.1rem);
+  line-height: 1.12;
+  margin: 0 0 0.6rem;
+  color: #fbf6e3;
+}
+.kepala h1 .bintang {
+  color: var(--emas-terang);
+  font-size: 0.62em;
+  vertical-align: 0.18em;
+  padding: 0 0.15em;
+}
+.kepala p {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 1.05rem;
+  color: #d8e2d4;
+}
+.kepala p strong { color: var(--emas-lembut); font-weight: 600; }
+
+/* ---------- Tata letak utama ---------- */
+.bungkus {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 3rem;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .bungkus { grid-template-columns: 1fr; }
+}
+
+/* ---------- Panel form: bingkai ganda zamrud + emas ---------- */
+.panel-form {
+  background: var(--kertas-2);
+  border: 2px solid var(--zamrud-900);
+  outline: 1px solid var(--emas);
+  outline-offset: -7px;
+  border-radius: 4px;
+  padding: 1.4rem 1.35rem 1.5rem;
+}
+.panel-form h2, .panel-hasil h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  margin: 0 0 0.35rem;
+  color: var(--zamrud-900);
+}
+.penjelas {
+  margin: 0 0 1.2rem;
+  color: var(--tinta-redup);
+  font-size: 0.95rem;
+}
+
+label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+.hint { font-weight: 400; color: var(--tinta-redup); font-size: 0.88rem; }
+
+input[type="text"], input[type="number"], select {
+  width: 100%;
+  font: inherit;
+  color: var(--tinta);
+  background: #fff;
+  border: 1.5px solid #b9ac7f;
+  border-radius: 6px;
+  padding: 0.6rem 0.7rem;
+}
+input[type="text"]:hover, input[type="number"]:hover, select:hover { border-color: var(--zamrud-700); }
+
+:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.medan { margin-bottom: 1.15rem; }
+.medan-harta { position: relative; }
+.awalan-rp {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 700;
+  color: var(--zamrud-700);
+  pointer-events: none;
+}
+#harta { padding-left: 2.5rem; font-variant-numeric: tabular-nums; }
+
+/* Baris ahli waris */
+.daftar-waris { display: grid; gap: 0.6rem; margin-bottom: 0.7rem; }
+.baris-waris {
+  display: grid;
+  grid-template-columns: 1fr 4.4rem 2.4rem;
+  gap: 0.5rem;
+  align-items: end;
+}
+.baris-waris select, .baris-waris input { padding: 0.55rem 0.6rem; }
+.hapus-baris {
+  font: inherit;
+  background: transparent;
+  color: var(--merah-pesan);
+  border: 1.5px solid #d8b3ad;
+  border-radius: 6px;
+  height: 2.6rem;
+  cursor: pointer;
+}
+.hapus-baris:hover { background: #f6e8e5; border-color: var(--merah-pesan); }
+
+/* Tombol */
+.tombol {
+  font: inherit;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 0.65rem 1.1rem;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+.tombol-utama {
+  width: 100%;
+  background: var(--zamrud-900);
+  color: #fbf6e3;
+  font-size: 1.05rem;
+  padding: 0.8rem 1.1rem;
+}
+.tombol-utama:hover { background: var(--zamrud-700); }
+.tombol-hias {
+  background: transparent;
+  border-color: var(--zamrud-700);
+  color: var(--zamrud-900);
+}
+.tombol-hias:hover { background: #e3ecdf; }
+.tombol-emas {
+  background: var(--emas-terang);
+  border-color: #a8840f;
+  color: #241d02;
+}
+.tombol-emas:hover { background: #d9b73a; }
+.aksi-form { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.9rem; }
+.aksi-form .tombol { flex: 1 1 auto; }
+
+.contoh { margin-top: 1.3rem; padding-top: 1.1rem; border-top: 1px solid var(--garis); }
+.contoh .aksi-form { margin-top: 0.6rem; }
+
+/* ---------- Hasil: buku besar (ledger) ---------- */
+.panel-hasil { min-width: 0; }
+.kosong {
+  border: 1.5px dashed var(--garis);
+  border-radius: var(--radius);
+  padding: 2rem 1.4rem;
+  text-align: center;
+  color: var(--tinta-redup);
+  background: var(--kertas-2);
+}
+.kosong .bintang-besar { font-size: 2rem; color: var(--emas); display: block; margin-bottom: 0.5rem; }
+
+.lencana {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  margin: 0 0.45rem 0.45rem 0;
+  border: 1.5px solid;
+}
+.lencana-awl { background: #fbf0c8; border-color: var(--emas); color: #6d5200; }
+.lencana-radd { background: #e2efe4; border-color: var(--zamrud-700); color: var(--zamrud-900); }
+.lencana-umari { background: #e2efe4; border-color: var(--zamrud-700); color: var(--zamrud-900); }
+.lencana-perlu { background: #f6e8e5; border-color: var(--merah-pesan); color: var(--merah-pesan); }
+
+.pemberitahuan {
+  border-left: 5px solid var(--merah-pesan);
+  background: #fbf1ef;
+  padding: 0.9rem 1rem;
+  margin: 0.9rem 0 1.1rem;
+  border-radius: 0 6px 6px 0;
+}
+.pemberitahuan.info { border-left-color: var(--zamrud-700); background: #e9f1e8; }
+.pemberitahuan p { margin: 0; }
+.pemberitahuan p + p { margin-top: 0.45rem; }
+
+.gulung { overflow-x: auto; }
+table.hasil {
+  width: 100%;
+  min-width: 400px;
+  border-collapse: collapse;
+  background: var(--kertas-2);
+  margin: 0.6rem 0 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+table.hasil caption {
+  text-align: left;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--zamrud-900);
+  padding-bottom: 0.5rem;
+}
+table.hasil th, table.hasil td {
+  padding: 0.62rem 0.6rem;
+  border-bottom: 1px solid var(--garis);
+  vertical-align: top;
+  text-align: left;
+}
+table.hasil thead th {
+  border-top: 2px solid var(--emas);
+  border-bottom: 2px solid var(--zamrud-900);
+  font-size: 0.9rem;
+  color: var(--zamrud-900);
+}
+table.hasil td.rp, table.hasil th.rp { text-align: right; white-space: nowrap; }
+table.hasil td.pecahan { white-space: nowrap; font-weight: 700; color: var(--zamrud-900); }
+table.hasil tfoot td {
+  font-weight: 700;
+  border-top: 2px solid var(--zamrud-900);
+  border-bottom: 2px solid var(--emas);
+  background: #f1e8c8;
+}
+table.hasil td.dalil { font-size: 0.88rem; color: var(--tinta-redup); }
+.jenis-ashabah { font-size: 0.82rem; color: var(--zamrud-700); font-weight: 700; }
+@media (max-width: 640px) {
+  table.hasil td.dalil { display: none; }
+  table.hasil th.dalil { display: none; }
+}
+
+/* Batang bagian (visual proporsi) */
+.batang { margin: 1rem 0 0.2rem; display: grid; gap: 0.55rem; }
+.batang-baris { display: grid; grid-template-columns: 11rem 1fr 4.6rem; gap: 0.7rem; align-items: center; font-size: 0.92rem; }
+.batang-baris .nama { font-weight: 600; overflow-wrap: anywhere; }
+.batang-baris .persen { text-align: right; font-variant-numeric: tabular-nums; color: var(--zamrud-900); font-weight: 700; }
+.batang-rel { height: 0.85rem; background: #e7dfc2; border-radius: 999px; overflow: hidden; }
+.batang-isi { height: 100%; background: linear-gradient(90deg, var(--zamrud-700), var(--emas-terang)); border-radius: 999px; }
+@media (max-width: 640px) {
+  .batang-baris { grid-template-columns: 7.5rem 1fr 3.6rem; }
+}
+
+/* Ringkasan + aksi */
+.ringkasan {
+  background: var(--kertas-2);
+  border: 1px solid var(--garis);
+  border-top: 3px solid var(--emas);
+  border-radius: 6px;
+  padding: 1rem 1.15rem;
+  margin-top: 1.2rem;
+}
+.ringkasan h3 { font-family: Georgia, "Times New Roman", serif; color: var(--zamrud-900); margin: 0 0 0.5rem; font-size: 1.15rem; }
+.ringkasan p { margin: 0 0 0.6rem; }
+.ringkasan p:last-child { margin-bottom: 0; }
+
+.aksi-hasil { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; }
+
+.terhijab {
+  margin-top: 1.2rem;
+  border: 1px solid var(--garis);
+  border-radius: 6px;
+  padding: 0.9rem 1.1rem;
+  background: var(--kertas-2);
+}
+.terhijab h3 { font-family: Georgia, "Times New Roman", serif; color: var(--zamrud-900); margin: 0 0 0.4rem; font-size: 1.1rem; }
+.terhijab ul { margin: 0; padding-left: 1.2rem; }
+.terhijab li + li { margin-top: 0.3rem; }
+
+.batas {
+  margin-top: 1.4rem;
+  font-size: 0.92rem;
+  color: var(--tinta-redup);
+  border-top: 1px solid var(--garis);
+  padding-top: 1rem;
+}
+.batas h3 { font-family: Georgia, "Times New Roman", serif; color: var(--zamrud-900); margin: 0 0 0.4rem; font-size: 1.05rem; }
+.batas ul { margin: 0; padding-left: 1.2rem; }
+.batas li + li { margin-top: 0.3rem; }
+
+/* Pembatas bintang delapan */
+.pemisah {
+  text-align: center;
+  color: var(--emas);
+  font-size: 1.15rem;
+  letter-spacing: 0.6em;
+  margin: 1.6rem 0 0.2rem;
+}
+
+/* ---------- Kaki ---------- */
+.kaki {
+  border-top: 2px solid var(--zamrud-900);
+  padding: 1.4rem 1.25rem 2rem;
+  color: var(--tinta-redup);
+  font-size: 0.92rem;
+}
+.kaki-dalam { max-width: 1080px; margin: 0 auto; }
+.kaki p { margin: 0 0 0.4rem; max-width: 72ch; }
+
+.pesan-salin {
+  margin-top: 0.7rem;
+  color: var(--zamrud-700);
+  font-weight: 600;
+  min-height: 1.4em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

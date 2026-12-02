@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Waris — Faraid Interaktif</title>
+<meta name="description" content="Hitung pembagian harta peninggalan menurut faraid (KHI dan fikih klasik): pecahan, rupiah, dan dalil tiap ahli waris. Tanpa login, tanpa internet.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="kepala">
+  <div class="kepala-dalam">
+    <p class="basmalah" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+    <h1><span class="bintang" aria-hidden="true">✦</span>Kalkulator Waris<span class="bintang" aria-hidden="true">✦</span></h1>
+    <p>Pembagian harta peninggalan menurut <strong>faraid</strong> — KHI dan fikih klasik.
+    Masukkan harta dan ahli waris, lalu lihat bagian masing-masing lengkap dengan pecahan, rupiah, dan dalilnya.</p>
+  </div>
+</header>
+
+<main class="bungkus">
+
+  <section class="panel-form" aria-labelledby="judul-form">
+    <h2 id="judul-form">Harta dan ahli waris</h2>
+    <p class="penjelas">Semua perhitungan berjalan di perangkat Anda. Tidak ada data yang dikirim ke mana pun.</p>
+
+    <form id="form-waris" novalidate>
+      <div class="medan medan-harta">
+        <label for="harta">Harta peninggalan <span class="hint">(setelah hutang dan wasiat, bila ada)</span></label>
+        <span class="awalan-rp" aria-hidden="true">Rp</span>
+        <input type="text" id="harta" inputmode="numeric" autocomplete="off"
+               placeholder="120.000.000" aria-describedby="hint-harta">
+        <span class="hint" id="hint-harta">Ketik angka saja — titik ribuan ditambahkan otomatis.</span>
+      </div>
+
+      <div class="medan">
+        <label id="label-waris">Ahli waris</label>
+        <div class="daftar-waris" id="daftar-waris" aria-labelledby="label-waris"></div>
+        <button type="button" class="tombol tombol-hias" id="tambah-waris">+ Tambah ahli waris</button>
+      </div>
+
+      <button type="submit" class="tombol tombol-utama" id="hitung">Hitung pembagian</button>
+      <div class="aksi-form">
+        <button type="button" class="tombol tombol-hias" id="reset">Kosongkan</button>
+      </div>
+
+      <div class="contoh">
+        <label for="pilih-contoh">Muat contoh baku</label>
+        <select id="pilih-contoh">
+          <option value="">— Pilih contoh —</option>
+        </select>
+        <div class="aksi-form">
+          <button type="button" class="tombol tombol-emas" id="muat-contoh">Muat contoh</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel-hasil" aria-labelledby="judul-hasil" aria-live="polite">
+    <h2 id="judul-hasil">Hasil pembagian</h2>
+    <div id="hasil">
+      <div class="kosong">
+        <span class="bintang-besar" aria-hidden="true">✦</span>
+        <p><strong>Belum ada perhitungan.</strong><br>
+        Isi harta dan ahli waris di samping, lalu tekan “Hitung pembagian” — atau muat salah satu contoh baku untuk melihat cara kerjanya.</p>
+      </div>
+    </div>
+
+    <div class="pemisah" aria-hidden="true">✦ ✦ ✦</div>
+
+    <div class="batas">
+      <h3>Keterbatasan — dibaca dulu</h3>
+      <ul>
+        <li>Kalkulator ini memakai aturan KHI dan fikih klasik untuk kasus umum. Harta yang dihitung di sini adalah harta bersih setelah hutang, biaya pengurusan jenazah, dan wasiat (maksimal sepertiga).</li>
+        <li>Kasus yang masih diperselisihkan ulama — misalnya kakek bersama saudara kandung/seayah, atau sisa harta bila hanya suami/istri yang tersisa — tidak dihitung asal; aplikasi menampilkan pemberitahuan “butuh penetapan”.</li>
+        <li>Ahli waris pengganti (cucu menggantikan anak yang wafat lebih dahulu) dihitung menurut KHI Pasal 185. Wasiat wajibah, hibah semasa hidup, dan harta bersama suami-istri tidak dicakup.</li>
+        <li>Hasil di sini adalah alat bantu belajar dan musyawarah keluarga, bukan fatwa dan bukan putusan pengadilan. Untuk sengketa atau penetapan resmi, mintalah penetapan Pengadilan Agama.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="kaki">
+  <div class="kaki-dalam">
+    <p>Kalkulator Waris (Faraid) Interaktif — dibuat untuk LaunchPad Hacks (Devpost) oleh mahasiswa UIN Siber Syekh Nurjati Cirebon. Satu halaman statis, tanpa login, tanpa pelacak, bekerja sepenuhnya luring.</p>
+    <p>Dalil yang dikutip: QS An-Nisa: 11, 12, 176; KHI Pasal 176–182, 185, 192–193. Aturan selebihnya ditulis apa adanya tanpa nomor ayat.</p>
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
